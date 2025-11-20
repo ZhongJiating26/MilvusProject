@@ -9,9 +9,16 @@ class Config:
     MILVUS_PORT = os.getenv("MILVUS_PORT", "19530")
     COLLECTION_NAME = "company_knowledge_base"
 
-    # 嵌入模型配置 (这里以 OpenAI 为例，可换 HuggingFace)
-    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-    EMBEDDING_DIM = 1536  # text-embedding-3-small 的维度
+    # 硅基流动 API 配置
+    SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY")
+    SILICONFLOW_BASE_URL = os.getenv("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1")
+    
+    # 嵌入模型配置
+    EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-large-zh-v1.5")
+    EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "1024"))  # bge-large-zh-v1.5 的维度
+    
+    # LLM 模型配置
+    LLM_MODEL = os.getenv("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 
     # 切分配置
     PARENT_CHUNK_SIZE = 2000  # 大块阈值

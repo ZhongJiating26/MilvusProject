@@ -20,7 +20,7 @@ class Retriever:
         # 1. Embedding Query
         query_vec = self.client.embeddings.create(
             input=[query_text],
-            model="text-embedding-3-small"
+            model=Config.EMBEDDING_MODEL
         ).data[0].embedding
 
         # 2. Vector Search in Milvus

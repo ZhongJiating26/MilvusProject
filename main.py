@@ -8,7 +8,11 @@ from openai import OpenAI
 from src.config import Config
 from src.search import Retriever
 
-client = OpenAI(api_key=Config.OPENAI_API_KEY)
+# 使用硅基流动的API
+client = OpenAI(
+    api_key=Config.SILICONFLOW_API_KEY,
+    base_url=Config.SILICONFLOW_BASE_URL
+)
 retriever = Retriever(client)
 
 
@@ -35,7 +39,7 @@ def ask_llm(question):
     # --- Flow Step 6: LLM 回答 ---
     print("Calling LLM...")
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model=Config.LLM_MODEL,
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt}

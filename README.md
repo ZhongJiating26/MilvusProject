@@ -23,7 +23,15 @@ pip install -r requirements.txt
 ## 配置环境变量
 
 1. 复制 `.env.example` 为 `.env`
-2. 在 `.env` 文件中填入你的 OpenAI API Key 和 Milvus 配置
+2. 在 `.env` 文件中填入你的硅基流动 API Key 和 Milvus 配置
+
+### 硅基流动 API 配置
+
+本项目已配置为使用硅基流动(SiliconFlow)的API服务，包括：
+- 嵌入模型：BAAI/bge-large-zh-v1.5 (1024维)
+- 语言模型：Qwen/Qwen2.5-7B-Instruct
+
+如需更换模型，请修改 `.env` 文件中的相应配置。
 
 ## 使用方法
 
@@ -48,5 +56,6 @@ python main.py
 ## 注意事项
 
 1. 确保 Milvus 服务已启动并可访问
-2. 确保 OpenAI API Key 有效且有足够额度
+2. 确保硅基流动 API Key 有效且有足够额度
 3. markitdown 包当前版本(0.0.1a1)存在导入问题，项目中已提供临时解决方案
+4. 如果更换嵌入模型，请确保更新 `EMBEDDING_DIM` 值以匹配新模型的向量维度

@@ -34,8 +34,11 @@ TextProcessor = splitter_module.TextProcessor
 
 from src.config import Config
 
-# 初始化
-client = OpenAI(api_key=Config.OPENAI_API_KEY)
+# 初始化 - 使用硅基流动的API
+client = OpenAI(
+    api_key=Config.SILICONFLOW_API_KEY,
+    base_url=Config.SILICONFLOW_BASE_URL
+)
 md_converter = MarkItDown()
 processor = TextProcessor()
 collection = create_collection_if_not_exists()
@@ -43,7 +46,7 @@ collection = create_collection_if_not_exists()
 
 def get_embedding(text):
     text = text.replace("\n", " ")
-    return client.embeddings.create(input=[text], model="text-embedding-3-small").data[0].embedding
+    return client.embeddings.create(input=[text], model=Config.EMBEDDING_MODEL).data[0].embedding
 
 
 def main():
@@ -70,7 +73,7 @@ def main():
         source_paths = []
 
         for rec in records:
-            # 对“子块”做 Embedding
+            # 对"子块"做 Embedding
             vec = get_embedding(rec['child_text'])
 
             vectors.append(vec)
