@@ -4,3 +4,4 @@ langchain-text-splitters
 openai
 python-dotenv
 markitdown  # 微软的转换工具
+docling
