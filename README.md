@@ -30,6 +30,34 @@ Milvus/
     └── test_siliconflow.py # API连接测试
 ```
 
+### 核心文件说明
+
+#### 主要程序
+- **main.py**: 提供命令行问答交互界面，支持单次问答
+- **interactive.py**: 提供交互式问答界面，支持连续对话
+- **ingest.py**: 数据摄取脚本，支持多种文档格式的处理和向量化
+- **reset_collection.py**: 数据库重置工具，用于清空和重建Milvus集合
+
+#### 配置与依赖
+- **requirements.txt**: 项目依赖列表，包括Milvus、LangChain、硅基流动API等
+- **.env.example**: 环境变量配置模板
+- **.env**: 实际环境变量配置（需自行创建，包含API密钥等敏感信息）
+
+#### 数据目录
+- **data/raw/**: 存放待处理的原始文档，支持PDF、DOCX、PPTX、TXT、MD等格式
+
+#### 源代码模块
+- **src/config.py**: 集中管理所有配置参数，包括API密钥、模型配置、数据库连接等
+- **src/database.py**: Milvus数据库连接和集合管理，定义数据结构和索引
+- **src/search.py**: 向量检索功能，实现相似度搜索和结果去重
+- **src/elt/splitter.py**: 文本切分处理，实现父子分块策略，平衡检索精度和上下文完整性
+
+#### 测试文件
+- **test_imports.py**: 验证所有依赖模块是否正确导入
+- **test_query.py**: 测试基础问答功能
+- **test_products.py**: 测试产品相关问答
+- **test_siliconflow.py**: 测试API连接和模型调用
+
 ## 安装依赖
 
 ```bash

@@ -24,3 +24,6 @@ class Config:
     CHILD_CHUNK_SIZE = 200  # 小块句子阈值
 
     DECISION_SIZE = 5000 # 是否切分决策大小
+
+    # 视觉模型配置
+    VISION_MODEL = "Qwen/Qwen3-VL-30B-A3B-Instruct"
