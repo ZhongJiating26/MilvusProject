@@ -20,6 +20,7 @@ class Config:
     # LLM 模型配置
     LLM_MODEL = os.getenv("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 
-    # 切分配置
-    PARENT_CHUNK_SIZE = 2000  # 大块阈值
+    # 切分配置UNK_SIZE = 2000  # 大块阈值
     CHILD_CHUNK_SIZE = 200  # 小块句子阈值
+
+    DECISION_SIZE = 5000 # 是否切分决策大小

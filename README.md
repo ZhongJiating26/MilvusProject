@@ -4,15 +4,31 @@
 
 ## 项目结构
 
-- `main.py`: 主程序，提供问答交互界面
-- `ingest.py`: 数据摄取脚本，用于将文档导入 Milvus 向量数据库
-- `src/`: 源代码目录
-  - `config.py`: 配置文件
-  - `database.py`: Milvus 数据库连接和集合创建
-  - `search.py`: 向量检索功能
-  - `elt/splitter.py`: 文本切分处理
-- `requirements.txt`: 项目依赖
-- `.env.example`: 环境变量示例文件
+```
+Milvus/
+├── main.py              # 主程序，提供问答交互界面
+├── interactive.py       # 交互式问答界面
+├── ingest.py            # 数据摄取脚本，用于将文档导入 Milvus 向量数据库
+├── reset_collection.py  # 重置Milvus集合工具
+├── requirements.txt     # 项目依赖
+├── .env.example         # 环境变量示例文件
+├── .env                 # 环境变量配置文件（需自行创建）
+├── data/                # 数据目录
+│   └── raw/             # 原始文档存放目录
+│       ├── sample.txt   # 示例文档
+│       └── products.txt # 产品信息文档
+├── src/                 # 源代码目录
+│   ├── config.py        # 配置文件，管理所有系统配置参数
+│   ├── database.py      # Milvus 数据库连接和集合创建
+│   ├── search.py        # 向量检索功能
+│   └── elt/             # 数据处理模块
+│       └── splitter.py  # 文本切分处理，实现父子分块策略
+└── test_*.py            # 测试文件（可选）
+    ├── test_imports.py  # 模块导入测试
+    ├── test_query.py    # 基础问答功能测试
+    ├── test_products.py # 产品相关问答测试
+    └── test_siliconflow.py # API连接测试
+```
 
 ## 安装依赖
 

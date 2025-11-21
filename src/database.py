@@ -26,11 +26,11 @@ def create_collection_if_not_exists():
         # 向量字段 (基于子块生成)
         FieldSchema(name="embedding", dtype=DataType.FLOAT_VECTOR, dim=Config.EMBEDDING_DIM),
         # 子块文本 (用于验证匹配内容)
-        FieldSchema(name="child_text", dtype=DataType.VARCHAR, max_length=1024),
+        FieldSchema(name="child_text", dtype=DataType.VARCHAR, max_length=65535),
         # 父块文本 (核心：用于喂给 LLM 的上下文) - Milvus 支持 max_length 65535 bytes
-        FieldSchema(name="parent_text", dtype=DataType.VARCHAR, max_length=60000),
+        FieldSchema(name="parent_text", dtype=DataType.VARCHAR, max_length=65535),
         # 源文件路径/链接
-        FieldSchema(name="source_path", dtype=DataType.VARCHAR, max_length=512)
+        FieldSchema(name="source_path", dtype=DataType.VARCHAR, max_length=65535)
     ]
 
     schema = CollectionSchema(fields, description="RAG Parent-Child Collection")
