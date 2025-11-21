@@ -7,7 +7,7 @@ load_dotenv()
 class Config:
     MILVUS_HOST = os.getenv("MILVUS_HOST", "localhost")
     MILVUS_PORT = os.getenv("MILVUS_PORT", "19530")
-    COLLECTION_NAME = "company_knowledge_base"
+    COLLECTION_NAME = "short"
 
     # 硅基流动 API 配置
     SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY")

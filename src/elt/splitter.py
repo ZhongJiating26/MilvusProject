@@ -6,27 +6,26 @@ from src.config import Config
 
 class TextProcessor:
     def __init__(self):
-        # 读取决策阈值 (例如 5000)
         self.decision_size = getattr(Config, 'DECISION_SIZE', 5000)
 
-        # 【定义不同的切分力度】
-        # 力度1：只切一级标题 (#)
-        self.h1_splitter = MarkdownHeaderTextSplitter(
-            headers_to_split_on=[("#", "Header 1")],
-            strip_headers=False
-        )
+        # ... h1_splitter 和 h2_splitter 保持不变 ...
 
-        # 力度2：只切二级标题 (##)
-        # 注意：用于对一级标题切出来的块进行二次加工
-        self.h2_splitter = MarkdownHeaderTextSplitter(
-            headers_to_split_on=[("##", "Header 2")],
-            strip_headers=False
-        )
-
-        # 子切分器：用于把 Parent 切碎成 Child
+        # 【修改重点】子切分器优化
         self.child_splitter = RecursiveCharacterTextSplitter(
             chunk_size=getattr(Config, 'CHILD_CHUNK_SIZE', 200),
-            chunk_overlap=getattr(Config, 'CHILD_CHUNK_OVERLAP', 20)
+            chunk_overlap=getattr(Config, 'CHILD_CHUNK_OVERLAP', 20),
+
+            # 【新增】分隔符优先级
+            # 逻辑：优先在 "## " 标题前切断，其次在 "# " 前切断，再次在换行符切断。
+            # 这样可以防止把下一个标题强行吸入当前块。
+            separators=[
+                "\n## ",  # 遇到二级标题，必须切断
+                "\n# ",  # 遇到一级标题，必须切断
+                "\n\n",  # 遇到段落，切断
+                "\n",  # 遇到换行，切断
+                " ",  # 遇到空格
+                ""  # 逐字
+            ]
         )
 
     def process_document(self, markdown_text, source_path):
